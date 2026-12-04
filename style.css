@@ -2,10 +2,6 @@
     text-align: centre;
 }
 
-#alarmSet {
-  margin: 20px;
-}
-
 h1 {
   text-align: center;
 }
@@ -20,4 +16,9 @@ div {
 
 img {
     padding: 10px;
+}
+
+#pass-or-fail-p {
+    border: 3px solid black;
+    border-radius: 5px;
 }
