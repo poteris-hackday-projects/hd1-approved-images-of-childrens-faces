@@ -28,7 +28,7 @@ imageUpload.addEventListener('change', async () => {
         const data = await response.json();
         if (upload !== currentUpload) return;
         if (!response.ok) throw new Error(data.error || 'The check failed.');
-        result.textContent = !data.face_found ? 'No face found.' :
+        result.textContent = !data.faces_found ? 'No face found.' :
             data.face_visible ? 'FAIL: Face visible' :
             'PASS: Face not sufficiently visible';
     } catch (error) {
