@@ -1,0 +1,26 @@
+[project]
+name = "face-check"
+version = "0.1.0"
+description = "Local face-visibility and landmark check for a single-face image"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.2",
+    "torchvision",
+    "transformers>=4.40",
+    "segmentation-models-pytorch>=0.3.3",
+    "safetensors",
+    "huggingface-hub",
+    "mediapipe>=0.10.14",
+    "opencv-python-headless",
+    "numpy",
+    "pillow",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
