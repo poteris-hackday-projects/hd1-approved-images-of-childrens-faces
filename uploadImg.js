@@ -29,8 +29,8 @@ imageUpload.addEventListener('change', async () => {
         if (upload !== currentUpload) return;
         if (!response.ok) throw new Error(data.error || 'The check failed.');
         result.textContent = !data.face_found ? 'No face found.' :
-            data.face_visible ? 'Face visible: the image passes the face visibility check.' :
-            'Face not sufficiently visible: the image does not pass the face visibility check.';
+            data.face_visible ? 'FAIL: Face visable' :
+            'PASS: Face not sufficiently visible';
     } catch (error) {
         if (upload === currentUpload) result.textContent = error.message || 'Could not reach the server.';
     }
