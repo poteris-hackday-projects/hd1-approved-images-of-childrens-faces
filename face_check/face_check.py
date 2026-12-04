@@ -34,6 +34,11 @@ from PIL import Image, ImageOps
 # Photos are local and trusted; allow very large camera images.
 Image.MAX_IMAGE_PIXELS = None
 MAX_SIDE = 3000  # downscale bigger photos on load (faster, no loss for this task)
+SUPPORTED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+class ImageValidationError(OSError):
+    """A readable upload-validation error, handled by analyse like other read errors."""
 
 # Quieten MediaPipe/TFLite start-up logging.
 os.environ.setdefault("GLOG_minloglevel", "2")
@@ -295,10 +300,25 @@ def _faceocc_align(rgb: np.ndarray, five: np.ndarray) -> tuple[np.ndarray, np.nd
 
 
 def _load_rgb(path: Path) -> np.ndarray:
-    with Image.open(path) as im:
-        im = ImageOps.exif_transpose(im).convert("RGB")
-        im.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
-        return np.array(im)
+    try:
+        with Image.open(path) as im:
+            # Inspect contents rather than trusting the filename or browser MIME type.
+            if getattr(im, "n_frames", 1) != 1:
+                raise ImageValidationError("Animated images are not supported. Upload a still image.")
+            if im.format not in SUPPORTED_IMAGE_FORMATS:
+                raise ImageValidationError("Unsupported image format. Upload a JPG, PNG, or WebP image.")
+            im.verify()
+        # verify() invalidates the decoder. Reopen and decode fully before inference;
+        # this also catches truncated image data that header verification may miss.
+        with Image.open(path) as im:
+            im = ImageOps.exif_transpose(im).convert("RGB")
+            im.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
+            return np.array(im)
+    except ImageValidationError:
+        raise
+    except (OSError, ValueError, SyntaxError, EOFError) as exc:
+        raise ImageValidationError(
+            "Could not read that image. The file may be corrupt or incomplete.") from exc
 
 
 def _five_points(lm: np.ndarray) -> np.ndarray:

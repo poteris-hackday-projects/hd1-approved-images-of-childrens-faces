@@ -60,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
                 result = asdict(analyse(models, path))
             result.pop('image', None)
             if result.get('error'):
-                self.send_json(400, {'error': 'Could not read that image. Try a JPG or PNG.'})
+                self.send_json(400, {'error': result['error']})
                 return
             self.send_json(200, result)
         except Exception as error:
