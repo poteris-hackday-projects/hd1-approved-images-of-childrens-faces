@@ -1,0 +1,24 @@
+.centre {
+    text-align: centre;
+}
+
+h1 {
+  text-align: center;
+}
+
+.container {
+  display: grid;
+}
+
+div {
+    padding: 5px;
+}
+
+img {
+    padding: 10px;
+}
+
+#pass-or-fail-p {
+    border: 3px solid black;
+    border-radius: 5px;
+}
