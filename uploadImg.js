@@ -15,6 +15,23 @@ function isImage(file) {
         /\.(avif|bmp|gif|heic|heif|ico|jpe?g|png|tiff?|webp)$/i.test(file.name);
 }
 
+function showResult(status, message, state) {
+    status.dataset.state = state;
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.classList.add('result-face');
+    icon.setAttribute('viewBox', '0 0 48 48');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = `
+        <circle cx="24" cy="24" r="21" />
+        <circle class="face-eye" cx="17" cy="19" r="2" />
+        <circle class="face-eye" cx="31" cy="19" r="2" />
+        <path d="${state === 'pass' ? 'M 14 28 Q 24 40 34 28' : 'M 14 35 Q 24 23 34 35'}" />
+    `;
+    const text = document.createElement('span');
+    text.textContent = message;
+    status.replaceChildren(icon, text);
+}
+
 function addPhoto(file) {
     const row = document.createElement('li');
     const name = document.createElement('strong');
@@ -22,6 +39,7 @@ function addPhoto(file) {
 
     const details = document.createElement('div');
     const status = document.createElement('p');
+    status.classList.add('photo-status');
     status.textContent = 'Checking…';
     details.append(name, status);
 
@@ -51,9 +69,10 @@ async function checkPhoto(file, status) {
         if (!response.ok) throw new Error(data.error || 'The check failed.');
         if (!data.faces_found) {
             status.textContent = 'No face found.';
+        } else if (data.face_visible) {
+            showResult(status, 'FAIL: Face visible', 'fail');
         } else {
-            status.textContent = data.face_visible ? 'FAIL: Face visible' :
-                'PASS: Face not sufficiently visible';
+            showResult(status, 'PASS: Face not sufficiently visible', 'pass');
         }
     } catch (error) {
         status.textContent = `Could not check this photo. ${error.message || ''}`.trim();
