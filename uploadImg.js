@@ -50,7 +50,7 @@ imageUpload.addEventListener('change', async () => {
         const data = await response.json();
         if (upload !== currentUpload) return;
         if (!response.ok) throw new Error(data.error || 'The check failed.');
-        if (!data.face_found) {
+        if (!data.faces_found) {
             showResult('No face found.');
         } else if (data.face_visible) {
             showResult('FAIL: Face visible', 'fail');
