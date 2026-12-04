@@ -1,0 +1,13 @@
+node_modules
+/.svelte-kit
+/build
+.wrangler
+.DS_Store
+# Local secrets (.env.development.local and the like) are never committed: this repository
+# is public. Only .env.development, with laptop-safe settings, is.
+.env
+.env.*
+!.env.development
+.dev.vars
+.dev.vars.*
+vite.config.ts.timestamp-*

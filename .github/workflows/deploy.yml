@@ -1,0 +1,67 @@
+# Deploys this app to Cloudflare Workers on every push to main, as a Worker named
+# after the repository: https://<repo>.<subdomain>.workers.dev.
+#
+# This workflow uses two secrets, by name, and only in the Deploy step: CLOUDFLARE_API_TOKEN
+# (a token that can deploy only this repo's Worker) and CLOUDFLARE_ACCOUNT_ID. The hack day
+# app sets them in this repo's "production" environment, which only main may deploy from,
+# so a run from any other branch gets neither. The build gets no secrets at all.
+#
+# Your app's own secrets (the LLM key and any you add) are managed on your project's page in
+# the hack day app (Environment), which sets them on the Worker. The Worker keeps them across
+# deploys and the app reads them when it runs (src/env.ts), so a change is live at once, with
+# no deploy. Plain settings are in wrangler.jsonc ("vars").
+#
+# The hack day keeps this file in its template repo: projects get it when their repo is made.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time per branch: a run on another branch can't cancel main's.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # The deploy token and account id live in this environment, which only main may use
+    # (workflow_dispatch from another branch is refused before the job starts).
+    environment: production
+    env:
+      WORKER_NAME: ${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+      # At most 3 scheduled jobs (cron triggers) per app. The hack day app also checks the
+      # deployed Worker, and flags more than 3 to the organisers.
+      - name: Check scheduled jobs (at most 3)
+        run: |
+          node -e '
+            const text = require("fs").readFileSync("wrangler.jsonc", "utf8")
+              .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+            const crons = /"crons"\s*:\s*\[([^\]]*)\]/.exec(text);
+            const n = crons ? (crons[1].match(/"[^"]*"/g) || []).length : 0;
+            if (n > 3) {
+              console.log(`::error file=wrangler.jsonc::${n} cron triggers, and the hack day allows at most 3. Remove some and push again.`);
+              process.exit(1);
+            }
+          '
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      # The only secrets this workflow reads, and only here.
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --name ${{ env.WORKER_NAME }}

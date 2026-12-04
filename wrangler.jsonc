@@ -1,0 +1,31 @@
+// Cloudflare Workers config. The deploy workflow names the Worker after the
+// repository. The hack day app serves it at https://<repo>.poteris.dev.
+// Keep workers_dev false: your repo's deploy token can only touch this Worker, and
+// can't read the account's workers.dev settings, so `true` makes deploys fail.
+//
+// When the hack day app made your repo it filled in your app's own database (DB), file
+// bucket (BUCKET) and email address (EMAIL) below. Keep the binding names. At most 3
+// cron triggers ("triggers": { "crons": [...] }): the deploy refuses more.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "hackday-starter",
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
+	"compatibility_date": "2026-10-01",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "hackday-starter",
+			"database_id": "00000000-0000-0000-0000-000000000000"
+		}
+	],
+	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "hackday-starter" }],
+	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hackday-starter@poteris.dev"] }],
+	// Plain settings for the live app (not secret): change them with a commit. Secrets go on
+	// your project's page in the hack day app. On your laptop, .env.development has these.
+	"vars": { "OPENROUTER_MODEL": "openrouter/auto" }
+}

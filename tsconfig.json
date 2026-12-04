@@ -1,0 +1,9 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true,
+		// Replaces the base list, so $app/types is repeated here.
+		"types": ["$app/types", "@cloudflare/workers-types"]
+	},
+	"include": ["src", "vite.config.ts"]
+}
