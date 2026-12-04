@@ -36,6 +36,11 @@ from PIL import Image, ImageOps
 # Photos are local and trusted; allow very large camera images.
 Image.MAX_IMAGE_PIXELS = None
 MAX_SIDE = 3000  # downscale bigger photos on load (faster, no loss for this task)
+SUPPORTED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP"}
+
+
+class ImageValidationError(OSError):
+    """A readable upload-validation error, handled by analyse like other read errors."""
 
 # Quieten MediaPipe/TFLite start-up logging.
 os.environ.setdefault("GLOG_minloglevel", "2")
