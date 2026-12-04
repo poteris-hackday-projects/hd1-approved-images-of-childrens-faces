@@ -1,4 +1,6 @@
-"""Check whether the (single) face in an image is visible: the nose, or both eyes, can be seen.
+"""Check whether an image has a visible face: a face whose nose, or both eyes, can be seen.
+
+Every face in the image is found and checked; the image passes when at least one does.
 
 Everything runs locally on CPU. Three models are used:
 
@@ -10,8 +12,8 @@ Everything runs locally on CPU. Three models are used:
 * Face parsing (jonathandinu/face-parsing): labels each pixel as eye, brow, nose, lip...
   It confirms that a feature looks like itself where MediaPipe expects it.
 
-OpenCV's YuNet detector is a backup: it finds faces MediaPipe misses, and for side-on faces,
-where MediaPipe can't place landmarks, its own 5 points are used instead.
+OpenCV's YuNet detector is a second face finder: it finds faces MediaPipe misses, and for
+side-on faces, where MediaPipe can't place landmarks, its own 5 points are used instead.
 
 Usage:
     uv run face_check.py IMAGE [IMAGE ...] [--json] [--debug-dir DIR]
@@ -51,6 +53,7 @@ YUNET_MODEL_URL = (
 FACEOCC_REPO = "mertakin/FaceOcc"
 PARSING_REPO = "jonathandinu/face-parsing"
 
+MAX_FACES = 20  # most faces looked for in one image
 CROP_SIZE = 512  # working resolution for the face crop
 CROP_MARGIN = 1.8  # crop side = this x the larger side of the face outline
 
@@ -79,6 +82,9 @@ MIN_UNOCCLUDED = 0.6
 MIN_PARSED = 0.05
 # Eye openness (lid gap / eye width) below which an unoccluded eye is reported "closed".
 EYE_CLOSED_RATIO = 0.12
+# A shut eye is eyelid skin: at least this share of the eye area must be labelled skin by the
+# parser, so that hair or a hat mistaken for a face isn't read as a face with closed eyes.
+CLOSED_EYE_MIN_SKIN = 0.5
 EYE_LIDS = {"right_eye": (159, 145, 33, 133), "left_eye": (386, 374, 362, 263)}
 
 # Fallback when MediaPipe can't place landmarks (e.g. a face seen side-on): YuNet's own 5
@@ -93,6 +99,10 @@ YUNET_MIN_UNOCCLUDED = 0.4
 # this share of the face box width (frontal faces measure 0.34-0.50, profiles 0.05-0.20)
 # are treated as one eye, so "both eyes visible" can't come from a profile.
 YUNET_PROFILE_EYE_GAP = 0.25
+# YuNet's nose point can miss a profile's nose (it can land just off the face), so a nose
+# also counts as visible when the parser's nose pixels cover at least this share of the face
+# box and at least MIN_UNOCCLUDED of those pixels are uncovered (FaceOcc).
+YUNET_NOSE_MIN_SHARE = 0.01
 
 # FaceOcc alignment template: 5 points (eye centres, nose tip, mouth corners) of the 3D
 # mean face used by FaceOcc's face_align/align.py, in image-left to image-right order.
@@ -115,13 +125,45 @@ class FeatureResult:
 
 
 @dataclass
+class FaceResult:
+    box: list[int]  # x, y, width, height in the original image's pixels
+    landmark_source: str  # "mediapipe", or "yunet" (rougher fallback)
+    face_visible: bool = False  # nose visible, or both eyes visible
+    features: dict[str, FeatureResult] = field(default_factory=dict)
+
+
+@dataclass
 class ImageResult:
     image: str
-    face_found: bool
     error: str | None = None
-    landmark_source: str | None = None  # "mediapipe", or "yunet" (rougher fallback)
-    face_visible: bool = False  # the yes/no answer: nose visible, or both eyes visible
-    features: dict[str, FeatureResult] = field(default_factory=dict)
+    face_visible: bool = False  # the yes/no answer: at least one face is visible
+    faces_found: int = 0
+    faces: list[FaceResult] = field(default_factory=list)
+
+
+@dataclass
+class Face:
+    """A face found in the (loaded) image, before it is checked."""
+    source: str  # "mediapipe": data is 478 x 2 landmarks; "yunet": [x, y, w, h, 5 x 2 points]
+    data: np.ndarray
+
+    @property
+    def box(self) -> tuple[float, float, float, float]:
+        """x0, y0, x1, y1"""
+        if self.source == "mediapipe":
+            (x0, y0), (x1, y1) = self.data[FACE_OVAL].min(0), self.data[FACE_OVAL].max(0)
+            return x0, y0, x1, y1
+        x, y, w, h = self.data[:4]
+        return x, y, x + w, y + h
+
+    def contains(self, x: float, y: float) -> bool:
+        x0, y0, x1, y1 = self.box
+        return x0 <= x <= x1 and y0 <= y <= y1
+
+    @property
+    def centre(self) -> tuple[float, float]:
+        x0, y0, x1, y1 = self.box
+        return (x0 + x1) / 2, (y0 + y1) / 2
 
 
 # --------------------------------------------------------------------------- models
@@ -153,7 +195,7 @@ class Models:
         options = mp.tasks.vision.FaceLandmarkerOptions(
             base_options=mp.tasks.BaseOptions(model_asset_path=str(task)),
             running_mode=mp.tasks.vision.RunningMode.IMAGE,
-            num_faces=1,
+            num_faces=MAX_FACES,
             min_face_detection_confidence=0.3,
             min_face_presence_confidence=0.3,
         )
@@ -174,63 +216,86 @@ class Models:
         self.label2id = self.parser.config.label2id
 
     # Face finding ---------------------------------------------------------------
-    def find_face(self, rgb: np.ndarray) -> tuple[str, np.ndarray] | None:
-        """Find the one face in the photo, trying harder each time it fails.
+    def find_faces(self, rgb: np.ndarray) -> list[Face]:
+        """Every face in the image.
 
-        Returns ("mediapipe", 478 x 2 landmarks), or, when MediaPipe can't place
-        landmarks but YuNet found a face, ("yunet", [x, y, w, h, 5 points x 2]).
-        MediaPipe's own detector misses small and heavily covered faces, but its
-        landmarker copes once it is given a crop around the face.
+        MediaPipe's own detector misses small, side-on and heavily covered faces, so YuNet
+        also looks. For a face only YuNet found, MediaPipe's landmarker is tried on a crop
+        around it (it copes once given the face), and YuNet's own 5 points are used if
+        that fails too. A face whose centre falls inside one already found is the same face.
         """
-        lm = self.landmarks(rgb)
-        if lm is not None:
-            return "mediapipe", lm
-        h, w = rgb.shape[:2]
+        faces: list[Face] = []
 
-        # 1. OpenCV's YuNet detector, then MediaPipe on a crop around its box.
+        def add(face: Face) -> None:
+            if not any(f.contains(*face.centre) for f in faces):
+                faces.append(face)
+
+        # 1. MediaPipe on the whole image.
+        for lm in self.landmarks(rgb):
+            add(Face("mediapipe", lm))
+
+        # 2. YuNet; MediaPipe on a crop round each face it alone found.
+        h, w = rgb.shape[:2]
         scale = min(1.0, 1280 / max(h, w))
         small = cv2.resize(rgb, (round(w * scale), round(h * scale)), interpolation=cv2.INTER_AREA)
         self.yunet.setInputSize((small.shape[1], small.shape[0]))
-        _, faces = self.yunet.detect(cv2.cvtColor(small, cv2.COLOR_RGB2BGR))
-        yunet = [] if faces is None else [f[:14] / scale for f in faces[np.argsort(-faces[:, -1])]]
-        for x, y, bw, bh in (f[:4] for f in yunet):
+        _, dets = self.yunet.detect(cv2.cvtColor(small, cv2.COLOR_RGB2BGR))
+        dets = [] if dets is None else [d[:14] / scale for d in dets[np.argsort(-dets[:, -1])]]
+        for det in dets:
+            yunet_face = Face("yunet", det)
+            if any(f.contains(*yunet_face.centre) for f in faces):
+                continue
+            x, y, bw, bh = det[:4]
             lm = self._landmarks_in_box(rgb, x + bw / 2, y + bh / 2, max(bw, bh) * 2.2)
-            if lm is not None:
-                return "mediapipe", lm
+            # Keep MediaPipe's face only if it is this face, not a neighbour in the crop:
+            # one face's box must hold the other's centre.
+            if lm is not None and _same_face(yunet_face, Face("mediapipe", lm)):
+                add(Face("mediapipe", lm))
+            else:
+                add(yunet_face)
 
-        # 2. Overlapping tiles (helps when the face is small in a large photo).
-        for n in (2, 3):
-            side = max(h, w) / n * 1.5
-            for cy in np.linspace(side / 2, max(h - side / 2, side / 2), n):
-                for cx in np.linspace(side / 2, max(w - side / 2, side / 2), n):
-                    lm = self._landmarks_in_box(rgb, cx, cy, side)
-                    if lm is not None:
-                        return "mediapipe", lm
+        # 3. Overlapping tiles (help when a face is small in a large photo), when nothing
+        #    was found or some face has only YuNet's rough points. A tile face replaces a
+        #    YuNet face it matches; new faces are added only when nothing else was found,
+        #    so tiles don't add stray faces (e.g. prints on clothes) to other photos.
+        if not faces or any(f.source == "yunet" for f in faces):
+            add_new = not faces
+            for n in (2, 3):
+                side = max(h, w) / n * 1.5
+                for cy in np.linspace(side / 2, max(h - side / 2, side / 2), n):
+                    for cx in np.linspace(side / 2, max(w - side / 2, side / 2), n):
+                        for lm in self._all_landmarks_in_box(rgb, cx, cy, side):
+                            tile_face = Face("mediapipe", lm)
+                            match = next((i for i, f in enumerate(faces) if f.source == "yunet"
+                                          and _same_face(f, tile_face)), None)
+                            if match is not None:
+                                faces[match] = tile_face
+                            elif add_new:
+                                add(tile_face)
+        return faces
 
-        # 3. YuNet's own 5 points (the best-scoring face).
-        if yunet:
-            return "yunet", yunet[0]
-        return None
+    def _box_transform(self, cx, cy, side, size=640):
+        s = size / side
+        return np.array([[s, 0, size / 2 - s * cx], [0, s, size / 2 - s * cy]])
+
+    def _all_landmarks_in_box(self, rgb, cx, cy, side) -> list[np.ndarray]:
+        m = self._box_transform(cx, cy, side)
+        crop = cv2.warpAffine(rgb, m, (640, 640), flags=cv2.INTER_AREA if m[0, 0] < 1 else
+                              cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        return [(lm - m[:, 2]) / m[0, 0] for lm in self.landmarks(crop)]  # photo coordinates
 
     def _landmarks_in_box(self, rgb, cx, cy, side) -> np.ndarray | None:
-        s = 640 / side
-        m = np.array([[s, 0, 320 - s * cx], [0, s, 320 - s * cy]])
-        crop = cv2.warpAffine(rgb, m, (640, 640), flags=cv2.INTER_AREA if s < 1 else
-                              cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        lm = self.landmarks(crop)
-        if lm is None:
-            return None
-        return (lm - m[:, 2]) / s  # back to photo coordinates
+        """The face nearest the centre of the box, if any."""
+        return _nearest(self._all_landmarks_in_box(rgb, cx, cy, side), cx, cy)
 
     # MediaPipe ------------------------------------------------------------------
-    def landmarks(self, rgb: np.ndarray) -> np.ndarray | None:
-        """478 x 2 pixel coordinates, or None if no face was found."""
+    def landmarks(self, rgb: np.ndarray) -> list[np.ndarray]:
+        """478 x 2 pixel coordinates for each face found (possibly none)."""
         result = self.landmarker.detect(
             self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
-        if not result.face_landmarks:
-            return None
         h, w = rgb.shape[:2]
-        return np.array([[p.x * w, p.y * h] for p in result.face_landmarks[0]], dtype=np.float64)
+        return [np.array([[p.x * w, p.y * h] for p in face], dtype=np.float64)
+                for face in result.face_landmarks]
 
     # FaceOcc --------------------------------------------------------------------
     def visible_face_prob(self, rgb: np.ndarray, five: np.ndarray) -> np.ndarray:
@@ -294,11 +359,24 @@ def _faceocc_align(rgb: np.ndarray, five: np.ndarray) -> tuple[np.ndarray, np.nd
 # --------------------------------------------------------------------------- analysis
 
 
-def _load_rgb(path: Path) -> np.ndarray:
+def _load_rgb(path: Path) -> tuple[np.ndarray, float]:
+    """The image as RGB, at most MAX_SIDE pixels, and the factor it was shrunk by."""
     with Image.open(path) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")
+        full_width = im.width
         im.thumbnail((MAX_SIDE, MAX_SIDE), Image.Resampling.LANCZOS)
-        return np.array(im)
+        return np.array(im), im.width / full_width
+
+
+def _same_face(a: Face, b: Face) -> bool:
+    return a.contains(*b.centre) or b.contains(*a.centre)
+
+
+def _nearest(lms: list[np.ndarray], cx: float, cy: float) -> np.ndarray | None:
+    """Of several faces' landmarks, the face whose centre is nearest (cx, cy)."""
+    if not lms:
+        return None
+    return min(lms, key=lambda lm: np.hypot(*(np.array(Face("mediapipe", lm).centre) - (cx, cy))))
 
 
 def _five_points(lm: np.ndarray) -> np.ndarray:
@@ -334,29 +412,36 @@ def _polygon_mask(points: np.ndarray, dilate: int = 0) -> np.ndarray:
 
 def analyse(models: Models, path: Path, debug_dir: Path | None = None) -> ImageResult:
     try:
-        rgb = _load_rgb(path)
+        rgb, scale = _load_rgb(path)
     except OSError as e:
-        return ImageResult(image=str(path), face_found=False, error=str(e))
-    found = models.find_face(rgb)
-    if found is None:
-        return ImageResult(image=str(path), face_found=False)
-    source, data = found
+        return ImageResult(image=str(path), error=str(e))
 
-    if source == "mediapipe":
-        (x0, y0), (x1, y1) = data[FACE_OVAL].min(0), data[FACE_OVAL].max(0)
-    else:
-        x0, y0, bw, bh = data[:4]
-        x1, y1 = x0 + bw, y0 + bh
+    result = ImageResult(image=str(path))
+    for i, face in enumerate(models.find_faces(rgb), 1):
+        debug_out = debug_dir / f"{path.stem}_face{i}_debug.jpg" if debug_dir else None
+        result.faces.append(analyse_face(models, rgb, face, scale, debug_out))
+    result.faces_found = len(result.faces)
+    result.face_visible = any(f.face_visible for f in result.faces)
+
+    if debug_dir is not None:
+        _save_overview(debug_dir / f"{path.stem}_debug.jpg", rgb, scale, result)
+    return result
+
+
+def analyse_face(models: Models, rgb: np.ndarray, face: Face, scale: float,
+                 debug_out: Path | None = None) -> FaceResult:
+    x0, y0, x1, y1 = face.box
     crop, in_image, m = _face_crop(rgb, x0, y0, x1, y1)
 
     def to_crop(points):
         return points @ m[:, :2].T + m[:, 2]
 
-    if source == "mediapipe":
-        lm = to_crop(data)
-        # Re-run MediaPipe on the crop: it is more precise on a centred, larger face.
-        lm_crop = models.landmarks(crop)
-        if lm_crop is not None:
+    if face.source == "mediapipe":
+        lm = to_crop(face.data)
+        # Re-run MediaPipe on the crop: it is more precise on a centred, larger face. The
+        # crop is centred on this face, so take the face nearest the centre.
+        lm_crop = _nearest(models.landmarks(crop), CROP_SIZE / 2, CROP_SIZE / 2)
+        if lm_crop is not None and _same_face(Face("mediapipe", lm), Face("mediapipe", lm_crop)):
             lm = lm_crop
         five = _five_points(lm)
         regions = {name: _polygon_mask(lm[idx], FEATURE_DILATE[name])
@@ -365,7 +450,7 @@ def analyse(models: Models, path: Path, debug_dir: Path | None = None) -> ImageR
         lm = None
         # YuNet order: eyes, nose tip, mouth corners; the child's right eye (image-left)
         # first. Swap if a turned head put them the other way round.
-        five = to_crop(data[4:14].reshape(5, 2))
+        five = to_crop(face.data[4:14].reshape(5, 2))
         if five[0, 0] > five[1, 0]:
             five = five[[1, 0, 2, 4, 3]]
         r_px = (x1 - x0) * m[0, 0]
@@ -378,8 +463,9 @@ def analyse(models: Models, path: Path, debug_dir: Path | None = None) -> ImageR
 
     visible = (models.visible_face_prob(crop, five) >= 0.5) & in_image
     parsed = models.parse(crop)
-    result = ImageResult(image=str(path), face_found=True, landmark_source=source)
-    min_unoccluded = MIN_UNOCCLUDED if source == "mediapipe" else YUNET_MIN_UNOCCLUDED
+    box = [round(v / scale) for v in (x0, y0, x1 - x0, y1 - y0)]
+    result = FaceResult(box=box, landmark_source=face.source)
+    min_unoccluded = MIN_UNOCCLUDED if face.source == "mediapipe" else YUNET_MIN_UNOCCLUDED
 
     for name, region in regions.items():
         area = region.sum()
@@ -398,33 +484,42 @@ def analyse(models: Models, path: Path, debug_dir: Path | None = None) -> ImageR
             top, bottom, corner_a, corner_b = EYE_LIDS[name]
             openness = (np.linalg.norm(lm[top] - lm[bottom])
                         / max(np.linalg.norm(lm[corner_a] - lm[corner_b]), 1e-6))
-            # An uncovered eye area with no "eye" pixels is a shut (or squeezed) eye: the
-            # parser doesn't label eyelids as eye.
-            f.closed = bool(unoccluded >= MIN_UNOCCLUDED
+            # An uncovered eye area with no "eye" pixels but eyelid skin is a shut (or
+            # squeezed) eye: the parser doesn't label eyelids as eye.
+            skin = float((models.class_mask(parsed, {"skin"}) & region).sum() / area)
+            f.closed = bool(unoccluded >= MIN_UNOCCLUDED and skin >= CLOSED_EYE_MIN_SKIN
                             and (openness < EYE_CLOSED_RATIO or parsed_frac < MIN_PARSED))
             if f.closed:
                 f.visible = True
         result.features[name] = f
     feats = result.features
-    if source == "yunet" and (np.linalg.norm(data[4:6] - data[6:8])
-                              < YUNET_PROFILE_EYE_GAP * (x1 - x0)):
-        feats["left_eye"].visible = False  # only one eye can be showing (see above)
+    if face.source == "yunet":
+        if np.linalg.norm(face.data[4:6] - face.data[6:8]) < YUNET_PROFILE_EYE_GAP * (x1 - x0):
+            feats["left_eye"].visible = False  # only one eye can be showing (see above)
+        if not feats["nose"].visible:  # look for the nose anywhere in the face box
+            (bx0, by0), (bx1, by1) = np.round(to_crop(np.array([[x0, y0], [x1, y1]]))).astype(int)
+            box = np.zeros((CROP_SIZE, CROP_SIZE), bool)
+            box[max(by0, 0):by1, max(bx0, 0):bx1] = True
+            nose = models.class_mask(parsed, PARSING_CLASSES["nose"]) & in_image & box
+            if (nose.sum() >= YUNET_NOSE_MIN_SHARE * box.sum()
+                    and (nose & visible).sum() >= MIN_UNOCCLUDED * nose.sum()):
+                feats["nose"].visible = True
     result.face_visible = feats["nose"].visible or (
         feats["right_eye"].visible and feats["left_eye"].visible)
 
-    if debug_dir is not None:
+    if debug_out is not None:
         if lm is not None:
-            face = _polygon_mask(lm[FACE_OVAL])
+            face_mask = _polygon_mask(lm[FACE_OVAL])
         else:
-            face = np.zeros((CROP_SIZE, CROP_SIZE), bool)
+            face_mask = np.zeros((CROP_SIZE, CROP_SIZE), bool)
             (bx0, by0), (bx1, by1) = np.round(to_crop(np.array([[x0, y0], [x1, y1]]))).astype(int)
-            face[max(by0, 0):by1, max(bx0, 0):bx1] = True
-        _save_debug(debug_dir / f"{path.stem}_debug.jpg", crop, face, visible, regions, result)
+            face_mask[max(by0, 0):by1, max(bx0, 0):bx1] = True
+        _save_debug(debug_out, crop, face_mask, visible, regions, result)
     return result
 
 
 def _save_debug(out: Path, crop: np.ndarray, face: np.ndarray, visible: np.ndarray,
-                regions: dict[str, np.ndarray], result: ImageResult) -> None:
+                regions: dict[str, np.ndarray], result: FaceResult) -> None:
     img = crop.astype(np.float32)
     green = visible & face
     red = face & ~visible
@@ -442,22 +537,41 @@ def _save_debug(out: Path, crop: np.ndarray, face: np.ndarray, visible: np.ndarr
     cv2.imwrite(str(out), img)
 
 
+def _save_overview(out: Path, rgb: np.ndarray, scale: float, result: ImageResult) -> None:
+    """The whole image with each face's box: green = visible face, red = not."""
+    img = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+    thick = max(2, round(max(img.shape[:2]) / 400))
+    for i, f in enumerate(result.faces, 1):
+        x, y, w, h = (round(v * scale) for v in f.box)
+        colour = (0, 200, 0) if f.face_visible else (0, 0, 255)
+        cv2.rectangle(img, (x, y), (x + w, y + h), colour, thick)
+        cv2.putText(img, str(i), (x, max(y - 2 * thick, 10 * thick)), cv2.FONT_HERSHEY_SIMPLEX,
+                    thick / 2, colour, thick)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out), img)
+
+
 # --------------------------------------------------------------------------- CLI
 
 
 def _print_human(r: ImageResult) -> None:
     print(f"\n{r.image}")
-    print(f"  Face visible (nose, or both eyes): {'YES' if r.face_visible else 'NO'}")
+    n_visible = sum(f.face_visible for f in r.faces)
+    print(f"  Visible face in image: {'YES' if r.face_visible else 'NO'}"
+          f"  ({n_visible} of {r.faces_found} faces visible)")
     if r.error:
         print(f"  Could not read image: {r.error}")
         return
-    if not r.face_found:
-        print("  No face found (it may be fully covered or turned away).")
+    if not r.faces:
+        print("  No face found (faces may be fully covered or turned away).")
         return
-    for name, f in r.features.items():
-        mark = ("closed  " if f.closed else "visible ") if f.visible else "HIDDEN  "
-        print(f"  {name:<14} {mark} unoccluded {f.unoccluded_fraction:>4.0%}  "
-              f"parsed {f.parsed_fraction:>4.0%}")
+    for i, face in enumerate(r.faces, 1):
+        print(f"  Face {i} at x,y,w,h={face.box} ({face.landmark_source}): "
+              f"{'visible' if face.face_visible else 'not visible'}")
+        for name, f in face.features.items():
+            mark = ("closed  " if f.closed else "visible ") if f.visible else "HIDDEN  "
+            print(f"    {name:<10} {mark} unoccluded {f.unoccluded_fraction:>4.0%}  "
+                  f"parsed {f.parsed_fraction:>4.0%}")
 
 
 def main() -> None:
@@ -465,7 +579,8 @@ def main() -> None:
     ap.add_argument("images", nargs="+", type=Path)
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     ap.add_argument("--debug-dir", type=Path,
-                    help="save an overlay per image (green = visible face, red = hidden)")
+                    help="save overlays: one per image (face boxes, green = visible) and one per "
+                         "face (green = uncovered skin, red = covered)")
     args = ap.parse_args()
 
     models = Models()
