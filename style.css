@@ -1,9 +1,5 @@
 .centre {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+    text-align: centre;
 }
 
 #alarmSet {
@@ -12,4 +8,16 @@
 
 h1 {
   text-align: center;
+}
+
+.container {
+  display: grid;
+}
+
+div {
+    padding: 5px;
+}
+
+img {
+    padding: 10px;
 }
