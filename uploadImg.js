@@ -67,9 +67,10 @@ async function checkPhoto(file, status) {
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'The check failed.');
-        if (!data.faces_found) {
-            status.textContent = 'No face found.';
-        } else if (data.face_visible) {
+        if (typeof data.face_visible !== 'boolean') {
+            throw new Error('The detector returned an invalid result.');
+        }
+        if (data.face_visible) {
             showResult(status, 'FAIL: Face visible', 'fail');
         } else {
             showResult(status, 'PASS: Face not sufficiently visible', 'pass');
