@@ -8,7 +8,7 @@
 // cron triggers ("triggers": { "crons": [...] }): the deploy refuses more.
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
-	"name": "hackday-starter",
+	"name": "hd1-approved-images-of-childrens-faces",
 	"main": ".svelte-kit/cloudflare/_worker.js",
 	"assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
 	"compatibility_date": "2026-10-01",
@@ -19,12 +19,12 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "hackday-starter",
-			"database_id": "00000000-0000-0000-0000-000000000000"
+			"database_name": "hd1-approved-images-of-childrens-faces",
+			"database_id": "a8f278d7-6549-4bff-9c1b-a5899763349d"
 		}
 	],
-	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "hackday-starter" }],
-	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hackday-starter@poteris.dev"] }],
+	"r2_buckets": [{ "binding": "BUCKET", "bucket_name": "hd1-approved-images-of-childrens-faces" }],
+	"send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hd1-approved-images-of-childrens-faces@poteris.dev"] }],
 	// Plain settings for the live app (not secret): change them with a commit. Secrets go on
 	// your project's page in the hack day app. On your laptop, .env.development has these.
 	"vars": { "OPENROUTER_MODEL": "openrouter/auto" }
