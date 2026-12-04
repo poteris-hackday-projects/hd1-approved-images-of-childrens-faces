@@ -58,6 +58,27 @@ function addPhoto(file) {
     return status;
 }
 
+function visibleFeatures(face) {
+    const features = face.features || {};
+    const eyes = Number(features.left_eye?.visible === true) +
+        Number(features.right_eye?.visible === true);
+    if (features.nose?.visible) {
+        return eyes === 2 ? 'both eyes and nose visible' :
+            eyes === 1 ? 'nose and one eye visible' : 'nose visible';
+    }
+    return eyes === 2 ? 'both eyes visible' : '';
+}
+
+function visibleMessage(data) {
+    const faces = data.faces || [];
+    const reasons = faces.flatMap((face, index) => {
+        if (!face.face_visible) return [];
+        const reason = visibleFeatures(face);
+        return reason ? [faces.length > 1 ? `face ${index + 1}: ${reason}` : reason] : [];
+    });
+    return reasons.length ? `Face visible: ${reasons.join('; ')}.` : 'Face visible.';
+}
+
 async function checkPhoto(file, status) {
     try {
         const response = await fetch('/check', {
@@ -68,11 +89,11 @@ async function checkPhoto(file, status) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || 'The check failed.');
         if (!data.faces_found) {
-            status.textContent = 'No face found.';
+            status.textContent = 'Face not visible: no face detected.';
         } else if (data.face_visible) {
-            showResult(status, 'FAIL: Face visible', 'fail');
+            showResult(status, visibleMessage(data), 'fail');
         } else {
-            showResult(status, 'PASS: Face not sufficiently visible', 'pass');
+            showResult(status, 'Face not visible.', 'pass');
         }
     } catch (error) {
         status.textContent = `Could not check this photo. ${error.message || ''}`.trim();

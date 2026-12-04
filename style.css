@@ -13,3 +13,4 @@ label { display: block; margin-bottom: 0.5rem; }
 .photo-status[data-state="fail"] { color: #b42318; background: #fff1f0; }
 .result-face { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
 .result-face .face-eye { fill: currentColor; stroke: none; }
+#upload-help { color: #555; font-size: 0.9rem; margin: 0.75rem 0 0; }
