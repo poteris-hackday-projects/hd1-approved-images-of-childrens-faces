@@ -1,24 +1,5 @@
-.centre {
-    text-align: centre;
-}
-
-h1 {
-  text-align: center;
-}
-
-.container {
-  display: grid;
-}
-
-div {
-    padding: 5px;
-}
-
-img {
-    padding: 10px;
-}
-
-#pass-or-fail-p {
-    border: 3px solid black;
-    border-radius: 5px;
-}
+body { font-family: system-ui, sans-serif; margin: 0; }
+#container { max-width: 48rem; margin: 2rem auto; padding: 1rem; text-align: center; }
+label { display: block; margin-bottom: 0.5rem; }
+img { max-width: 100%; max-height: 60vh; margin-top: 1rem; }
+#pass-or-fail-p:not(:empty) { border: 2px solid black; border-radius: 5px; padding: 1rem; }

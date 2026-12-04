@@ -4,22 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
-    <title>Check img percentage</title>
+    <title>Face visibility check</title>
   </head>
   <body>
-    <div id="container">
+    <main id="container">
       <div class="centre">
-        <h1 id="upload-msg">Upload an image</h1>
-        <label for="upload-img"></label>
-        <input id="upload-img" type="file" />
+        <h1>Upload an image</h1>
+        <label for="upload-img">Choose a photo to check</label>
+        <input id="upload-img" type="file" accept="image/*" />
       </div>
-      <div id="img-container">
-
-      </div>
-      <div id="pass-or-fail">
-        <p id="pass-or-fail-p"></p>
-      </div>
-    </div>
+      <div id="img-container"></div>
+      <div id="pass-or-fail"><p id="pass-or-fail-p" role="status" aria-live="polite"></p></div>
+    </main>
     <script src="uploadImg.js"></script>
   </body>
 </html>
