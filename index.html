@@ -9,12 +9,20 @@
   <body>
     <main id="container">
       <div class="centre">
-        <h1>Upload an image</h1>
-        <label for="upload-img">Choose a photo to check</label>
-        <input id="upload-img" type="file" accept="image/*" />
+        <h1>Check photos</h1>
+        <div class="pickers">
+          <div>
+            <label for="upload-img">Choose one or more photos</label>
+            <input id="upload-img" type="file" accept="image/*" multiple />
+          </div>
+          <div id="folder-picker" hidden>
+            <label for="upload-folder">Choose a photo folder</label>
+            <input id="upload-folder" type="file" webkitdirectory multiple />
+          </div>
+        </div>
       </div>
-      <div id="img-container"></div>
-      <div id="pass-or-fail"><p id="pass-or-fail-p" role="status" aria-live="polite"></p></div>
+      <p id="pass-or-fail-p" role="status"></p>
+      <ul id="img-container" aria-label="Photo check results"></ul>
     </main>
     <script src="uploadImg.js"></script>
   </body>
