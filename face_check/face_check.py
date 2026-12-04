@@ -2,15 +2,16 @@
 
 Every face in the image is found and checked; the image passes when at least one does.
 
-Everything runs locally on CPU. Three models are used:
+Everything runs locally on CPU. These models are used (licences in README.md):
 
 * MediaPipe Face Landmarker: finds the face and places 478 landmarks. It predicts the
   whole face shape even where the face is covered, so its eye and nose contours say
   where each feature should be.
 * FaceOcc (mertakin/FaceOcc): a mask of the face pixels that are actually visible
   (not covered by hands, hair, objects, or cut off by the frame).
-* Face parsing (jonathandinu/face-parsing): labels each pixel as eye, brow, nose, lip...
-  It confirms that a feature looks like itself where MediaPipe expects it.
+* MediaPipe selfie multiclass segmenter: labels each pixel as background, hair, body skin,
+  face skin, clothes or other. It confirms there is face where MediaPipe expects an eye or
+  the nose (a hand over the face is body skin, not face).
 
 OpenCV's YuNet detector is a second face finder: it finds faces MediaPipe misses, and for
 side-on faces, where MediaPipe can't place landmarks, its own 5 points are used instead.
@@ -56,7 +57,11 @@ YUNET_MODEL_URL = (
     "face_detection_yunet_2023mar.onnx"
 )
 FACEOCC_REPO = "mertakin/FaceOcc"
-PARSING_REPO = "jonathandinu/face-parsing"
+SEGMENTER_MODEL_URL = (
+    "https://storage.googleapis.com/mediapipe-models/image_segmenter/"
+    "selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite"
+)
+SEGMENTER_FACE_CLASS = 3  # classes: background, hair, body skin, face skin, clothes, others
 
 MAX_FACES = 20  # most faces looked for in one image
 CROP_SIZE = 512  # working resolution for the face crop
@@ -72,31 +77,19 @@ FEATURES = {
     "left_eye": [263, 249, 390, 373, 374, 380, 381, 382, 362, 398, 384, 385, 386, 387, 388, 466],
     "nose": [168, 6, 197, 195, 5, 4, 1, 19, 94, 2, 98, 327, 129, 358, 48, 278, 64, 294, 240, 460],
 }
-# Which face-parsing labels count as "this feature is showing".
-PARSING_CLASSES = {
-    "right_eye": {"l_eye", "r_eye", "eye_g"},
-    "left_eye": {"l_eye", "r_eye", "eye_g"},
-    "nose": {"nose"},
-}
 # Thin features get their region grown a little so a few pixels of offset don't matter.
 FEATURE_DILATE = {"right_eye": 5, "left_eye": 5, "nose": 0}
 
-# A feature is "visible" when at least this share of its area is unoccluded face (FaceOcc)
-# and the parser finds the feature's own label over at least this share of its area.
+# A feature is "visible" when at least MIN_UNOCCLUDED of its area is uncovered face (FaceOcc)
+# and the segmenter labels at least MIN_FACE_CLASS of it as face skin. Open and shut eyes
+# are both face to the segmenter, so a shut eye counts as visible.
 MIN_UNOCCLUDED = 0.6
-MIN_PARSED = 0.05
-# Eye openness (lid gap / eye width) below which an unoccluded eye is reported "closed".
-EYE_CLOSED_RATIO = 0.12
-# A shut eye is eyelid skin: at least this share of the eye area must be labelled skin by the
-# parser, so that hair or a hat mistaken for a face isn't read as a face with closed eyes.
-CLOSED_EYE_MIN_SKIN = 0.5
-EYE_LIDS = {"right_eye": (159, 145, 33, 133), "left_eye": (386, 374, 362, 263)}
+MIN_FACE_CLASS = 0.3
 
 # Fallback when MediaPipe can't place landmarks (e.g. a face seen side-on): YuNet's own 5
 # points (eyes, nose tip, mouth corners) are used instead, with a circle round each point
 # (radius = this share of the face box width). The points are rougher, so: the nose circle
-# needs less of its area uncovered (at a profile's edge part of it is background), and no
-# eye is reported "closed" (the points are too rough to tell a shut eye from a miss).
+# needs less of its area uncovered (at a profile's edge part of it is background).
 YUNET_RADIUS = {"right_eye": 0.09, "left_eye": 0.09, "nose": 0.12}
 YUNET_POINT = {"right_eye": 0, "left_eye": 1, "nose": 2}
 YUNET_MIN_UNOCCLUDED = 0.4
@@ -104,10 +97,6 @@ YUNET_MIN_UNOCCLUDED = 0.4
 # this share of the face box width (frontal faces measure 0.34-0.50, profiles 0.05-0.20)
 # are treated as one eye, so "both eyes visible" can't come from a profile.
 YUNET_PROFILE_EYE_GAP = 0.25
-# YuNet's nose point can miss a profile's nose (it can land just off the face), so a nose
-# also counts as visible when the parser's nose pixels cover at least this share of the face
-# box and at least MIN_UNOCCLUDED of those pixels are uncovered (FaceOcc).
-YUNET_NOSE_MIN_SHARE = 0.01
 
 # FaceOcc alignment template: 5 points (eye centres, nose tip, mouth corners) of the 3D
 # mean face used by FaceOcc's face_align/align.py, in image-left to image-right order.
@@ -125,8 +114,7 @@ FACEOCC_SIZE = 256
 class FeatureResult:
     visible: bool
     unoccluded_fraction: float  # FaceOcc: share of the feature's area that is visible face
-    parsed_fraction: float  # face parsing: share of the area labelled as this feature
-    closed: bool | None = None  # eyes only: not covered, but shut
+    face_fraction: float  # segmenter: share of the feature's area labelled face skin
 
 
 @dataclass
@@ -191,7 +179,6 @@ class Models:
         import torch
         from huggingface_hub import hf_hub_download
         from safetensors.torch import load_file
-        from transformers import SegformerForSemanticSegmentation, SegformerImageProcessor
 
         self.torch = torch
         self.mp = mp
@@ -216,9 +203,16 @@ class Models:
                                      strict=True)
         self.faceocc.eval()
 
-        self.parser_proc = SegformerImageProcessor.from_pretrained(PARSING_REPO)
-        self.parser = SegformerForSemanticSegmentation.from_pretrained(PARSING_REPO).eval()
-        self.label2id = self.parser.config.label2id
+        self.segmenter = mp.tasks.vision.ImageSegmenter.create_from_options(
+            mp.tasks.vision.ImageSegmenterOptions(
+                base_options=mp.tasks.BaseOptions(model_asset_path=str(
+                    _download(SEGMENTER_MODEL_URL, CACHE_DIR / "selfie_multiclass_256x256.tflite"))),
+                running_mode=mp.tasks.vision.RunningMode.IMAGE,
+                output_category_mask=True))
+
+    def close(self) -> None:
+        self.landmarker.close()
+        self.segmenter.close()
 
     # Face finding ---------------------------------------------------------------
     def find_faces(self, rgb: np.ndarray) -> list[Face]:
@@ -318,18 +312,15 @@ class Models:
         return cv2.warpAffine(prob, mat, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
                               borderMode=cv2.BORDER_CONSTANT, borderValue=0)
 
-    # Face parsing ---------------------------------------------------------------
-    def parse(self, rgb: np.ndarray) -> np.ndarray:
-        """Per-pixel class id (same size as rgb)."""
-        inputs = self.parser_proc(images=Image.fromarray(rgb), return_tensors="pt")
-        with self.torch.inference_mode():
-            logits = self.parser(**inputs).logits
-        logits = self.torch.nn.functional.interpolate(logits, size=rgb.shape[:2], mode="bilinear",
-                                                      align_corners=False)
-        return logits.argmax(1)[0].numpy()
-
-    def class_mask(self, parsed: np.ndarray, names: set[str]) -> np.ndarray:
-        return np.isin(parsed, [self.label2id[n] for n in names])
+    # Segmenter ------------------------------------------------------------------
+    def face_skin(self, rgb: np.ndarray) -> np.ndarray:
+        """Per-pixel mask (same size as rgb) of what the segmenter labels face skin."""
+        result = self.segmenter.segment(
+            self.mp.Image(image_format=self.mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb)))
+        cat = result.category_mask.numpy_view()
+        cat = cat[..., 0] if cat.ndim == 3 else cat
+        h, w = rgb.shape[:2]
+        return cv2.resize(cat, (w, h), interpolation=cv2.INTER_NEAREST) == SEGMENTER_FACE_CLASS
 
 
 def _faceocc_align(rgb: np.ndarray, five: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -467,7 +458,7 @@ def analyse_face(models: Models, rgb: np.ndarray, face: Face, scale: float,
             regions[name] = mask.astype(bool)
 
     visible = (models.visible_face_prob(crop, five) >= 0.5) & in_image
-    parsed = models.parse(crop)
+    face_skin = models.face_skin(crop) & in_image
     box = [round(v / scale) for v in (x0, y0, x1 - x0, y1 - y0)]
     result = FaceResult(box=box, landmark_source=face.source)
     min_unoccluded = MIN_UNOCCLUDED if face.source == "mediapipe" else YUNET_MIN_UNOCCLUDED
@@ -478,37 +469,16 @@ def analyse_face(models: Models, rgb: np.ndarray, face: Face, scale: float,
             result.features[name] = FeatureResult(False, 0.0, 0.0)
             continue
         unoccluded = float((visible & region).sum() / area)
-        own_label = models.class_mask(parsed, PARSING_CLASSES[name]) & in_image
-        parsed_frac = float((own_label & region).sum() / area)
-        f = FeatureResult(
-            visible=unoccluded >= min_unoccluded and parsed_frac >= MIN_PARSED,
+        face_frac = float((face_skin & region).sum() / area)
+        result.features[name] = FeatureResult(
+            visible=unoccluded >= min_unoccluded and face_frac >= MIN_FACE_CLASS,
             unoccluded_fraction=round(unoccluded, 2),
-            parsed_fraction=round(parsed_frac, 2),
+            face_fraction=round(face_frac, 2),
         )
-        if name in EYE_LIDS and lm is not None:
-            top, bottom, corner_a, corner_b = EYE_LIDS[name]
-            openness = (np.linalg.norm(lm[top] - lm[bottom])
-                        / max(np.linalg.norm(lm[corner_a] - lm[corner_b]), 1e-6))
-            # An uncovered eye area with no "eye" pixels but eyelid skin is a shut (or
-            # squeezed) eye: the parser doesn't label eyelids as eye.
-            skin = float((models.class_mask(parsed, {"skin"}) & region).sum() / area)
-            f.closed = bool(unoccluded >= MIN_UNOCCLUDED and skin >= CLOSED_EYE_MIN_SKIN
-                            and (openness < EYE_CLOSED_RATIO or parsed_frac < MIN_PARSED))
-            if f.closed:
-                f.visible = True
-        result.features[name] = f
     feats = result.features
     if face.source == "yunet":
         if np.linalg.norm(face.data[4:6] - face.data[6:8]) < YUNET_PROFILE_EYE_GAP * (x1 - x0):
             feats["left_eye"].visible = False  # only one eye can be showing (see above)
-        if not feats["nose"].visible:  # look for the nose anywhere in the face box
-            (bx0, by0), (bx1, by1) = np.round(to_crop(np.array([[x0, y0], [x1, y1]]))).astype(int)
-            box = np.zeros((CROP_SIZE, CROP_SIZE), bool)
-            box[max(by0, 0):by1, max(bx0, 0):bx1] = True
-            nose = models.class_mask(parsed, PARSING_CLASSES["nose"]) & in_image & box
-            if (nose.sum() >= YUNET_NOSE_MIN_SHARE * box.sum()
-                    and (nose & visible).sum() >= MIN_UNOCCLUDED * nose.sum()):
-                feats["nose"].visible = True
     result.face_visible = feats["nose"].visible or (
         feats["right_eye"].visible and feats["left_eye"].visible)
 
@@ -574,9 +544,9 @@ def _print_human(r: ImageResult) -> None:
         print(f"  Face {i} at x,y,w,h={face.box} ({face.landmark_source}): "
               f"{'visible' if face.face_visible else 'not visible'}")
         for name, f in face.features.items():
-            mark = ("closed  " if f.closed else "visible ") if f.visible else "HIDDEN  "
+            mark = "visible " if f.visible else "HIDDEN  "
             print(f"    {name:<10} {mark} unoccluded {f.unoccluded_fraction:>4.0%}  "
-                  f"parsed {f.parsed_fraction:>4.0%}")
+                  f"face skin {f.face_fraction:>4.0%}")
 
 
 def main() -> None:
@@ -597,7 +567,7 @@ def main() -> None:
             if not args.json:
                 _print_human(r)
     finally:
-        models.landmarker.close()
+        models.close()
     if args.json:
         print(json.dumps([asdict(r) for r in results], indent=2))
 

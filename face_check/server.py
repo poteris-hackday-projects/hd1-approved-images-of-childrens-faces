@@ -78,4 +78,4 @@ if __name__ == '__main__':
     finally:
         server.server_close()
         if models is not None:
-            models.landmarker.close()
+            models.close()

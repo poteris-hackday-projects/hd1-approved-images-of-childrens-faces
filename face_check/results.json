@@ -19,20 +19,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -57,20 +54,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.2
             }
           }
         }
@@ -95,20 +89,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.42,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.43,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.98,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -140,20 +131,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.08
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.05,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.04
             }
           }
         }
@@ -178,20 +166,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.88,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -216,20 +201,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -254,20 +236,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.5,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.48,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.91,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -292,20 +271,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.75,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -322,20 +298,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.05,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.01,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -352,20 +325,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.49,
-              "parsed_fraction": 0.54,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.04,
-              "closed": false
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -390,20 +360,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.15,
-              "closed": false
+              "face_fraction": 0.58
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.32
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.72,
-              "parsed_fraction": 0.76,
-              "closed": null
+              "face_fraction": 0.54
             }
           }
         }
@@ -428,20 +395,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.33,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.4,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.87,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -464,22 +428,19 @@
           "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.93,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.98
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.45,
-              "parsed_fraction": 0.18,
-              "closed": null
+              "face_fraction": 0.63
             }
           }
         }
@@ -504,20 +465,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 0.78,
-              "parsed_fraction": 0.48,
-              "closed": false
+              "face_fraction": 0.91
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.83,
-              "parsed_fraction": 0.58,
-              "closed": false
+              "face_fraction": 0.93
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.09,
-              "parsed_fraction": 0.08,
-              "closed": null
+              "face_fraction": 0.1
             }
           }
         }
@@ -526,7 +484,7 @@
     {
       "image": "test_images/single_face/image_solo_14.jpg",
       "error": null,
-      "face_visible": false,
+      "face_visible": true,
       "faces_found": 1,
       "faces": [
         {
@@ -537,25 +495,22 @@
             175
           ],
           "landmark_source": "mediapipe",
-          "face_visible": false,
+          "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 0.82,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.71
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.3,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.19
             },
             "nose": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -594,20 +549,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.3,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.77,
-              "parsed_fraction": 0.02,
-              "closed": true
+              "face_fraction": 0.8
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.82,
-              "parsed_fraction": 0.93,
-              "closed": null
+              "face_fraction": 0.93
             }
           }
         }
@@ -632,20 +584,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -662,20 +611,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.97,
-              "parsed_fraction": 0.11,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.91,
-              "parsed_fraction": 0.08,
-              "closed": null
+              "face_fraction": 0.98
             }
           }
         }
@@ -700,20 +646,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.23,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.18,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.91,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -738,20 +681,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.39,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.36,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.95,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -762,7 +702,7 @@
     {
       "image": "test_images/many_face/image_many_1.jpg",
       "error": null,
-      "face_visible": true,
+      "face_visible": false,
       "faces_found": 2,
       "faces": [
         {
@@ -773,25 +713,22 @@
             833
           ],
           "landmark_source": "yunet",
-          "face_visible": true,
+          "face_visible": false,
           "features": {
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 0.67,
-              "parsed_fraction": 0.36,
-              "closed": null
+              "face_fraction": 0.85
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.4,
-              "parsed_fraction": 0.72,
-              "closed": null
+              "face_fraction": 0.87
             },
             "nose": {
-              "visible": true,
+              "visible": false,
               "unoccluded_fraction": 0.13,
-              "parsed_fraction": 0.13,
-              "closed": null
+              "face_fraction": 0.13
             }
           }
         },
@@ -808,20 +745,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -846,20 +780,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 0.77
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.6,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -876,20 +807,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.44,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.21,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.25
             }
           }
         },
@@ -901,25 +829,22 @@
             250
           ],
           "landmark_source": "yunet",
-          "face_visible": true,
+          "face_visible": false,
           "features": {
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.04
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
-              "visible": true,
+              "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -936,20 +861,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.23,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.92,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.01,
-              "parsed_fraction": 0.13,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -966,20 +888,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.23
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.88
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.05,
-              "closed": null
+              "face_fraction": 0.45
             }
           }
         },
@@ -996,20 +915,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.3,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.28
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.09,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.07
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.46,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.42
             }
           }
         },
@@ -1026,20 +942,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.1,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -1064,20 +977,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.41,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.36,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.91,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1094,20 +1004,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.33,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.28,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.96,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1124,20 +1031,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.15,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.08,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.94,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1154,20 +1058,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.36,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.34,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.96,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1184,20 +1085,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.43,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.38,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.91,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1214,20 +1112,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.42,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.34,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.95,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1244,20 +1139,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.39,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.98,
-              "parsed_fraction": 0.08,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.21,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1274,20 +1166,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -1312,20 +1201,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.29,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.29,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 1.0,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1342,20 +1228,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.28,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.27,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.98,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1372,20 +1255,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.28,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.29,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.94,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1402,20 +1282,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.42,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.4,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.95,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1432,20 +1309,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.51,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.78,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 0.59
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.94,
-              "parsed_fraction": 0.87,
-              "closed": null
+              "face_fraction": 0.95
             }
           }
         }
@@ -1470,20 +1344,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.37,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.28,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.84,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1500,20 +1371,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.31,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.26,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.93,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1530,20 +1398,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.33,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.39,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.94,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1560,20 +1425,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.54,
-              "parsed_fraction": 0.05,
-              "closed": false
+              "face_fraction": 0.57
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.4,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.94,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1590,20 +1452,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.48,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.54,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.87,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -1612,7 +1471,7 @@
     {
       "image": "test_images/many_face/image_many_6.jpg",
       "error": null,
-      "face_visible": false,
+      "face_visible": true,
       "faces_found": 2,
       "faces": [
         {
@@ -1623,25 +1482,22 @@
             153
           ],
           "landmark_source": "mediapipe",
-          "face_visible": false,
+          "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 0.95,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.97
             },
             "left_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1658,20 +1514,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         }
@@ -1696,20 +1549,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.18,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": true
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.1,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -1721,25 +1571,22 @@
             296
           ],
           "landmark_source": "yunet",
-          "face_visible": true,
+          "face_visible": false,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.32,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.32
             },
             "nose": {
-              "visible": true,
+              "visible": false,
               "unoccluded_fraction": 0.1,
-              "parsed_fraction": 0.02,
-              "closed": null
+              "face_fraction": 0.66
             }
           }
         },
@@ -1751,25 +1598,22 @@
             111
           ],
           "landmark_source": "yunet",
-          "face_visible": false,
+          "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "nose": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.65
             }
           }
         },
@@ -1784,22 +1628,19 @@
           "face_visible": false,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.97,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -1816,20 +1657,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -1841,25 +1679,22 @@
             120
           ],
           "landmark_source": "yunet",
-          "face_visible": false,
+          "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 0.45,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "left_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "nose": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         }
@@ -1884,20 +1719,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.39,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.08,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.63,
-              "parsed_fraction": 0.44,
-              "closed": null
+              "face_fraction": 0.68
             }
           }
         },
@@ -1914,20 +1746,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.08
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": false
+              "face_fraction": 0.58
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.25
             }
           }
         }
@@ -1936,7 +1765,7 @@
     {
       "image": "test_images/many_face/image_many_9.jpg",
       "error": null,
-      "face_visible": false,
+      "face_visible": true,
       "faces_found": 2,
       "faces": [
         {
@@ -1952,20 +1781,17 @@
             "right_eye": {
               "visible": false,
               "unoccluded_fraction": 0.41,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.04,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.1,
-              "parsed_fraction": 0.89,
-              "closed": null
+              "face_fraction": 0.0
             }
           }
         },
@@ -1977,25 +1803,22 @@
             489
           ],
           "landmark_source": "yunet",
-          "face_visible": false,
+          "face_visible": true,
           "features": {
             "right_eye": {
-              "visible": true,
+              "visible": false,
               "unoccluded_fraction": 0.67,
-              "parsed_fraction": 0.06,
-              "closed": null
+              "face_fraction": 0.16
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.03,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.0
             },
             "nose": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.82
             }
           }
         }
@@ -2020,20 +1843,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.32,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.33,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 1.0,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -2050,20 +1870,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.39,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.36,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.9,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -2080,20 +1897,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.25,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.28,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.99,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -2110,20 +1924,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.33,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.4,
-              "closed": false
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.98,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -2140,20 +1951,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.91,
-              "closed": false
+              "face_fraction": 1.0
             },
             "left_eye": {
               "visible": true,
               "unoccluded_fraction": 0.98,
-              "parsed_fraction": 1.0,
-              "closed": false
+              "face_fraction": 0.99
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 1.0,
-              "parsed_fraction": 0.96,
-              "closed": null
+              "face_fraction": 1.0
             }
           }
         },
@@ -2170,20 +1978,17 @@
             "right_eye": {
               "visible": true,
               "unoccluded_fraction": 0.6,
-              "parsed_fraction": 0.71,
-              "closed": null
+              "face_fraction": 0.67
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 1.0,
-              "closed": null
+              "face_fraction": 1.0
             },
             "nose": {
               "visible": true,
               "unoccluded_fraction": 0.87,
-              "parsed_fraction": 0.82,
-              "closed": null
+              "face_fraction": 0.87
             }
           }
         },
@@ -2198,22 +2003,529 @@
           "face_visible": false,
           "features": {
             "right_eye": {
-              "visible": false,
+              "visible": true,
               "unoccluded_fraction": 0.52,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.95
             },
             "left_eye": {
               "visible": false,
               "unoccluded_fraction": 0.41,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.9
             },
             "nose": {
               "visible": false,
               "unoccluded_fraction": 0.0,
-              "parsed_fraction": 0.0,
-              "closed": null
+              "face_fraction": 0.24
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/2 adults profile.jpg",
+      "error": null,
+      "face_visible": true,
+      "faces_found": 1,
+      "faces": [
+        {
+          "box": [
+            861,
+            557,
+            502,
+            849
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": true,
+          "features": {
+            "right_eye": {
+              "visible": true,
+              "unoccluded_fraction": 0.76,
+              "face_fraction": 0.65
+            },
+            "left_eye": {
+              "visible": true,
+              "unoccluded_fraction": 1.0,
+              "face_fraction": 1.0
+            },
+            "nose": {
+              "visible": true,
+              "unoccluded_fraction": 1.0,
+              "face_fraction": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/2 adults sunglasses.jpg",
+      "error": null,
+      "face_visible": true,
+      "faces_found": 2,
+      "faces": [
+        {
+          "box": [
+            1089,
+            648,
+            1244,
+            1424
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.03
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.51,
+              "face_fraction": 0.31
+            }
+          }
+        },
+        {
+          "box": [
+            3133,
+            1493,
+            870,
+            1044
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": true,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.26,
+              "face_fraction": 0.31
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.02,
+              "face_fraction": 0.03
+            },
+            "nose": {
+              "visible": true,
+              "unoccluded_fraction": 0.93,
+              "face_fraction": 0.92
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/2 children sunglesses.jpg",
+      "error": null,
+      "face_visible": true,
+      "faces_found": 2,
+      "faces": [
+        {
+          "box": [
+            882,
+            1756,
+            1042,
+            1133
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.01,
+              "face_fraction": 0.07
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.52,
+              "face_fraction": 0.55
+            }
+          }
+        },
+        {
+          "box": [
+            2670,
+            1539,
+            701,
+            765
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": true,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.01,
+              "face_fraction": 0.99
+            },
+            "left_eye": {
+              "visible": true,
+              "unoccluded_fraction": 0.72,
+              "face_fraction": 0.8
+            },
+            "nose": {
+              "visible": true,
+              "unoccluded_fraction": 0.95,
+              "face_fraction": 0.98
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/Group.jpg",
+      "error": null,
+      "face_visible": true,
+      "faces_found": 2,
+      "faces": [
+        {
+          "box": [
+            3237,
+            1053,
+            200,
+            217
+          ],
+          "landmark_source": "yunet",
+          "face_visible": true,
+          "features": {
+            "right_eye": {
+              "visible": true,
+              "unoccluded_fraction": 0.4,
+              "face_fraction": 0.95
+            },
+            "left_eye": {
+              "visible": true,
+              "unoccluded_fraction": 0.45,
+              "face_fraction": 0.46
+            },
+            "nose": {
+              "visible": true,
+              "unoccluded_fraction": 1.0,
+              "face_fraction": 1.0
+            }
+          }
+        },
+        {
+          "box": [
+            3804,
+            2484,
+            199,
+            265
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.75,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.24,
+              "face_fraction": 0.01
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.03
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/No faces.jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 3,
+      "faces": [
+        {
+          "box": [
+            2659,
+            2970,
+            51,
+            53
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 1.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 1.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 1.0
+            }
+          }
+        },
+        {
+          "box": [
+            389,
+            2808,
+            54,
+            69
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.98
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.82,
+              "face_fraction": 0.09
+            }
+          }
+        },
+        {
+          "box": [
+            400,
+            2358,
+            28,
+            35
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/children no face (2).jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 0,
+      "faces": []
+    },
+    {
+      "image": "test_images/many_face/children no face (3).jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 2,
+      "faces": [
+        {
+          "box": [
+            3240,
+            2151,
+            165,
+            207
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 1.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 1.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.86
+            }
+          }
+        },
+        {
+          "box": [
+            4753,
+            1831,
+            322,
+            426
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.15
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.04
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/children no face (4).jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 0,
+      "faces": []
+    },
+    {
+      "image": "test_images/many_face/children no face (5).jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 1,
+      "faces": [
+        {
+          "box": [
+            3054,
+            1310,
+            185,
+            305
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.64,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.81,
+              "face_fraction": 0.68
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.81,
+              "face_fraction": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "image": "test_images/many_face/children no face.jpg",
+      "error": null,
+      "face_visible": false,
+      "faces_found": 3,
+      "faces": [
+        {
+          "box": [
+            1462,
+            721,
+            119,
+            143
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.97
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.99
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.08
+            }
+          }
+        },
+        {
+          "box": [
+            1242,
+            472,
+            95,
+            151
+          ],
+          "landmark_source": "yunet",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.94
+            },
+            "left_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.14
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            }
+          }
+        },
+        {
+          "box": [
+            1991,
+            538,
+            81,
+            71
+          ],
+          "landmark_source": "mediapipe",
+          "face_visible": false,
+          "features": {
+            "right_eye": {
+              "visible": false,
+              "unoccluded_fraction": 0.0,
+              "face_fraction": 0.0
+            },
+            "left_eye": {
+              "visible": true,
+              "unoccluded_fraction": 1.0,
+              "face_fraction": 1.0
+            },
+            "nose": {
+              "visible": false,
+              "unoccluded_fraction": 0.1,
+              "face_fraction": 1.0
             }
           }
         }
